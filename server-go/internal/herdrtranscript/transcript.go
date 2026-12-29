@@ -583,7 +583,7 @@ func (t *Transcript) parseSpan(src *span, tools map[string]*Item, base int64) []
 		}
 		return parseAgySpan(src, tools, cut, func(e any) any { return agyFullStep(t.Path, e) }, onMiss)
 	case Pi:
-		return t.parsePi(src, tools)
+		return t.parsePiAt(src, tools, base)
 	case Codex:
 		return t.parseCodex(src, tools)
 	}
